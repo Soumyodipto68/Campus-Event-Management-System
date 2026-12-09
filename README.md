@@ -1,32 +1,21 @@
-# React + TypeScript + Vite
+# Campusly
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive campus event management app built with React, TypeScript, Tailwind CSS, React Router, and Vite.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Features
+
+- Discover upcoming events with search and category/date filters.
+- View event details and register as a student.
+- Review and cancel registrations from **My registrations**.
+- Create, edit, and delete events from **Manage events**.
+- Persist event and registration data in browser local storage.
+- Load each route lazily with React `lazy` and `Suspense`.
+
+The app starts with sample events. Data is saved in the current browser and can be reset by clearing the `campus-events` and `campus-registrations` local-storage entries.
