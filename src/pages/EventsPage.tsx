@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
 import { EventCard } from '../components/EventCard'
 import { Icon } from '../components/Icon'
 import { useEvents } from '../context/useEvents'
@@ -10,12 +11,13 @@ const today = new Date()
 
 export default function EventsPage() {
   const { events, registrations } = useEvents()
+  const { user } = useAuth()
   const [searchParams, setSearchParams] = useSearchParams()
   const initialCategory = searchParams.get('category') ?? 'All events'
   const [category, setCategory] = useState(initialCategory)
   const [dateFilter, setDateFilter] = useState('Any date')
   const [search, setSearch] = useState('')
-  const registeredIds = new Set(registrations.map((registration) => registration.eventId))
+  const registeredIds = new Set(registrations.filter((registration) => registration.userId === user?.id).map((registration) => registration.eventId))
   const filteredEvents = useMemo(() => {
     const now = today
     return [...events]

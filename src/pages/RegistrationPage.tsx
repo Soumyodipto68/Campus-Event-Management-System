@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
 import { Icon } from '../components/Icon'
 import { useEvents } from '../context/useEvents'
 import { formatDate } from '../utils/date'
@@ -7,11 +8,14 @@ import { formatDate } from '../utils/date'
 export default function RegistrationPage() {
   const { eventId } = useParams()
   const navigate = useNavigate()
+  const { user } = useAuth()
   const { events, registrations, registerForEvent } = useEvents()
   const event = events.find((item) => item.id === eventId)
-  const alreadyRegistered = registrations.some((item) => item.eventId === eventId)
-  const [name, setName] = useState('Jamie Davis')
-  const [email, setEmail] = useState('')
+  const alreadyRegistered = registrations.some(
+    (item) => item.eventId === eventId && item.userId === user?.id,
+  )
+  const [name, setName] = useState(user?.name ?? '')
+  const [email, setEmail] = useState(user?.email ?? '')
   const [year, setYear] = useState('First year')
   const [error, setError] = useState('')
 
@@ -21,8 +25,14 @@ export default function RegistrationPage() {
 
   function handleSubmit(formEvent: FormEvent<HTMLFormElement>) {
     formEvent.preventDefault()
-    if (!event) return
-    const success = registerForEvent(event.id, name.trim(), email.trim(), year)
+    if (!event || !user) return
+    const success = registerForEvent(
+      event.id,
+      user.id,
+      name.trim(),
+      email.trim(),
+      year,
+    )
     if (success) {
       navigate('/registrations', { state: { registeredEvent: event.title } })
     } else {

@@ -71,6 +71,7 @@ export function EventProvider({ children }: { children: ReactNode }) {
 
   function registerForEvent(
     eventId: string,
+    userId: string,
     studentName: string,
     email: string,
     year: string,
@@ -79,7 +80,10 @@ export function EventProvider({ children }: { children: ReactNode }) {
     if (
       !event ||
       event.attendees >= event.capacity ||
-      registrations.some((registration) => registration.eventId === eventId)
+      registrations.some(
+        (registration) =>
+          registration.eventId === eventId && registration.userId === userId,
+      )
     ) {
       return false
     }
@@ -88,6 +92,7 @@ export function EventProvider({ children }: { children: ReactNode }) {
       {
         id: crypto.randomUUID(),
         eventId,
+        userId,
         studentName,
         email,
         year,

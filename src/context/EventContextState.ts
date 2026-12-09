@@ -9,6 +9,7 @@ export type EventContextValue = {
   deleteEvent: (eventId: string) => void
   registerForEvent: (
     eventId: string,
+    userId: string,
     studentName: string,
     email: string,
     year: string,

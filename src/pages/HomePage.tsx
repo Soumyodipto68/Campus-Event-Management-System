@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { EventCard } from '../components/EventCard'
 import { Icon } from '../components/Icon'
 import { useEvents } from '../context/useEvents'
+import { useAuth } from '../auth/useAuth'
 import { formatDate } from '../utils/date'
 
 const categories = [
@@ -13,16 +14,18 @@ const categories = [
 
 export default function HomePage() {
   const { events, registrations } = useEvents()
+  const { user } = useAuth()
   const upcoming = [...events].sort((a, b) => a.date.localeCompare(b.date))
   const featured = upcoming[0]
-  const myEventIds = new Set(registrations.map((item) => item.eventId))
+  const myRegistrations = registrations.filter((item) => item.userId === user?.id)
+  const myEventIds = new Set(myRegistrations.map((item) => item.eventId))
 
   return (
     <div className="home-page">
       <section className="welcome-row">
         <div>
           <div className="eyebrow"><span className="eyebrow-dot" /> YOUR CAMPUS, YOUR CALENDAR</div>
-          <h1>Good afternoon, Jamie <span className="wave">✦</span></h1>
+          <h1>Good afternoon, {user?.name.split(' ')[0]} <span className="wave">✦</span></h1>
           <p className="welcome-copy">There’s always something happening. Find your next favorite thing.</p>
         </div>
         <Link className="button button-dark" to="/events"><Icon name="search" size={17} /> Find an event</Link>
@@ -41,7 +44,7 @@ export default function HomePage() {
 
       <section className="stats-row" aria-label="Campus event statistics">
         <div className="stat-item"><span className="stat-icon stat-purple"><Icon name="calendar" size={18} /></span><div><strong>{events.length}</strong><span>Upcoming events</span></div></div>
-        <div className="stat-item"><span className="stat-icon stat-green"><Icon name="ticket" size={18} /></span><div><strong>{registrations.length}</strong><span>Your registrations</span></div></div>
+        <div className="stat-item"><span className="stat-icon stat-green"><Icon name="ticket" size={18} /></span><div><strong>{myRegistrations.length}</strong><span>Your registrations</span></div></div>
         <div className="stat-item"><span className="stat-icon stat-orange"><Icon name="users" size={18} /></span><div><strong>{events.reduce((total, event) => total + event.attendees, 0).toLocaleString()}</strong><span>Students going</span></div></div>
         <Link to="/registrations" className="stat-link">My activity <Icon name="arrow" size={15} /></Link>
       </section>

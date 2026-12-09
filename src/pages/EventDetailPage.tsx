@@ -1,12 +1,17 @@
 import { Link, useParams } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
 import { Icon } from '../components/Icon'
 import { useEvents } from '../context/useEvents'
 
 export default function EventDetailPage() {
   const { eventId } = useParams()
+  const { user } = useAuth()
   const { events, registrations } = useEvents()
   const event = events.find((item) => item.id === eventId)
-  const registered = registrations.some((registration) => registration.eventId === eventId)
+  const registered = registrations.some(
+    (registration) =>
+      registration.eventId === eventId && registration.userId === user?.id,
+  )
 
   if (!event) {
     return <div className="empty-state detail-not-found"><Icon name="calendar" size={25} /><h2>Event not found</h2><p>This event may have been removed or the link is incorrect.</p><Link className="button button-dark" to="/events">Browse events</Link></div>

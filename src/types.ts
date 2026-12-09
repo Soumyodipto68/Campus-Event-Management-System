@@ -15,6 +15,7 @@ export type CampusEvent = {
 export type EventRegistration = {
   id: string
   eventId: string
+  userId: string
   studentName: string
   email: string
   year: string

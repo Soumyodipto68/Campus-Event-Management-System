@@ -1,14 +1,11 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
 import { Icon } from './Icon'
 
 const studentLinks = [
   { to: '/', label: 'Overview', icon: 'home' as const, end: true },
   { to: '/events', label: 'Explore events', icon: 'calendar' as const },
   { to: '/registrations', label: 'My registrations', icon: 'ticket' as const },
-]
-
-const adminLinks = [
-  { to: '/admin', label: 'Manage events', icon: 'grid' as const },
 ]
 
 function pageTitle(pathname: string) {
@@ -22,7 +19,16 @@ function pageTitle(pathname: string) {
 
 export function AppLayout() {
   const location = useLocation()
+  const { user, signOut } = useAuth()
   const title = pageTitle(location.pathname)
+  const initials = user?.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('') ?? ''
+  const navigationLinks = user?.role === 'admin'
+    ? [...studentLinks, { to: '/admin', label: 'Manage events', icon: 'grid' as const }]
+    : studentLinks
 
   return (
     <div className="app-shell min-h-screen bg-[#f7f8f6]">
@@ -39,14 +45,14 @@ export function AppLayout() {
             </NavLink>
           ))}
         </nav>
-        <div className="sidebar-section-label admin-label">ADMIN</div>
-        <nav className="side-nav" aria-label="Administrator navigation">
-          {adminLinks.map((item) => (
-            <NavLink key={item.to} to={item.to} className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-              <Icon name={item.icon} size={19} /><span>{item.label}</span>
+        {user?.role === 'admin' && <>
+          <div className="sidebar-section-label admin-label">ADMIN</div>
+          <nav className="side-nav" aria-label="Administrator navigation">
+            <NavLink to="/admin" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+              <Icon name="grid" size={19} /><span>Manage events</span>
             </NavLink>
-          ))}
-        </nav>
+          </nav>
+        </>}
         <div className="sidebar-spacer" />
         <div className="sidebar-help">
           <div className="help-spark"><Icon name="spark" size={18} /></div>
@@ -55,9 +61,9 @@ export function AppLayout() {
           <NavLink to="/events">Explore events <Icon name="arrow" size={14} /></NavLink>
         </div>
         <div className="profile-card">
-          <div className="avatar">JD</div>
-          <div><strong>Jamie Davis</strong><span>Student account</span></div>
-          <button type="button" className="icon-button profile-menu" aria-label="Account options"><span>···</span></button>
+          <div className="avatar">{initials}</div>
+          <div><strong>{user?.name}</strong><span>{user?.role === 'admin' ? 'Administrator' : 'Student account'}</span></div>
+          <button type="button" className="profile-signout" onClick={signOut}>Sign out</button>
         </div>
       </aside>
 
@@ -67,14 +73,14 @@ export function AppLayout() {
           <div className="breadcrumb"><span>Workspace</span><Icon name="chevron" size={14} /><strong>{title}</strong></div>
           <div className="topbar-right">
             <span className="term-badge"><span /> Fall semester</span>
-            <button type="button" className="icon-button notification-button" aria-label="Notifications"><Icon name="bell" size={18} /><i /></button>
-            <div className="avatar top-avatar">JD</div>
+            <button type="button" className="top-signout" onClick={signOut} aria-label="Sign out" title="Sign out"><Icon name="logout" size={17} /></button>
+            <div className="avatar top-avatar">{initials}</div>
           </div>
         </header>
         <main className="page-content"><Outlet /></main>
         <footer className="site-footer"><span>© 2026 Campusly</span><span>Made for campus life <span className="footer-heart">♥</span></span></footer>
         <nav className="mobile-nav" aria-label="Mobile navigation">
-          {[...studentLinks, { to: '/admin', label: 'Admin', icon: 'grid' as const }].map((item) => (
+          {navigationLinks.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={({ isActive }) => `mobile-nav-link${isActive ? ' active' : ''}`}>
               <Icon name={item.icon} size={19} /><span>{item.label}</span>
             </NavLink>
