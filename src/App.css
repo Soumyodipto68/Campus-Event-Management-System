@@ -62,6 +62,8 @@ button { color: inherit; }
 .site-footer { display: flex; justify-content: space-between; padding: 17px 48px 20px; border-top: 1px solid #ecefeb; color: #a0a6a1; font-size: 10px; }
 .mobile-nav { display: none; }
 .footer-heart { color: #c58f79; padding-left: 3px; }
+.theme-toggle { width: 31px; height: 31px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid #e6eae5; border-radius: 50%; color: #68756d; background: #fff; cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
+.theme-toggle:hover { color: #345b49; background: #f0f5ef; border-color: #cad7cc; }
 .welcome-row { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 25px; }
 .eyebrow { color: #89968d; font-size: 9px; line-height: 1.4; font-weight: 700; letter-spacing: 1.05px; }
 .eyebrow-dot { width: 6px; height: 6px; display: inline-block; vertical-align: 1px; margin-right: 6px; border-radius: 50%; background: #87ae89; }
@@ -502,6 +504,214 @@ h1, h2, h3, p { margin-top: 0; }
   .form-two-col { gap: 8px; }
   .form-two-col > label { font-size: 9px; }
 }
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  color: #dde5df;
+  background: #111714;
+}
+
+:root[data-theme='dark'] body,
+:root[data-theme='dark'] .app-shell,
+:root[data-theme='dark'] .page-loader,
+:root[data-theme='dark'] .auth-page {
+  background: #111714;
+}
+
+:root[data-theme='dark'] .sidebar,
+:root[data-theme='dark'] .topbar,
+:root[data-theme='dark'] .stats-row,
+:root[data-theme='dark'] .event-card,
+:root[data-theme='dark'] .registration-card,
+:root[data-theme='dark'] .register-event-card,
+:root[data-theme='dark'] .registration-summary,
+:root[data-theme='dark'] .registration-item,
+:root[data-theme='dark'] .admin-metrics > div,
+:root[data-theme='dark'] .admin-table-card,
+:root[data-theme='dark'] .event-modal,
+:root[data-theme='dark'] .mobile-nav {
+  background: #1b231e;
+  border-color: #303a33;
+}
+
+:root[data-theme='dark'] .topbar {
+  background: rgba(27,35,30,.92);
+}
+
+:root[data-theme='dark'] .sidebar,
+:root[data-theme='dark'] .topbar,
+:root[data-theme='dark'] .site-footer,
+:root[data-theme='dark'] .profile-card,
+:root[data-theme='dark'] .event-card-footer,
+:root[data-theme='dark'] .register-host,
+:root[data-theme='dark'] .register-event-footer,
+:root[data-theme='dark'] .registration-item-footer,
+:root[data-theme='dark'] .admin-table-heading,
+:root[data-theme='dark'] .events-table th,
+:root[data-theme='dark'] .events-table td,
+:root[data-theme='dark'] .modal-actions {
+  border-color: #303a33;
+}
+
+:root[data-theme='dark'] .brand,
+:root[data-theme='dark'] .mobile-brand,
+:root[data-theme='dark'] .breadcrumb strong,
+:root[data-theme='dark'] .welcome-row h1,
+:root[data-theme='dark'] .page-intro h1,
+:root[data-theme='dark'] .register-main h1,
+:root[data-theme='dark'] .section-heading h2,
+:root[data-theme='dark'] .stat-item strong,
+:root[data-theme='dark'] .category-details strong,
+:root[data-theme='dark'] .event-card h3,
+:root[data-theme='dark'] .results-heading h2,
+:root[data-theme='dark'] .detail-title-row h1,
+:root[data-theme='dark'] .detail-description h2,
+:root[data-theme='dark'] .registration-card-heading h2,
+:root[data-theme='dark'] .register-event-content h2,
+:root[data-theme='dark'] .registration-summary strong,
+:root[data-theme='dark'] .admin-metrics strong,
+:root[data-theme='dark'] .admin-table-heading h2,
+:root[data-theme='dark'] .table-event strong,
+:root[data-theme='dark'] .modal-heading h2,
+:root[data-theme='dark'] .auth-form-wrap h1,
+:root[data-theme='dark'] .empty-state h2,
+:root[data-theme='dark'] .empty-state h3,
+:root[data-theme='dark'] .profile-card strong {
+  color: #edf4ef;
+}
+
+:root[data-theme='dark'] .nav-link,
+:root[data-theme='dark'] .breadcrumb,
+:root[data-theme='dark'] .welcome-copy,
+:root[data-theme='dark'] .page-intro > p,
+:root[data-theme='dark'] .stat-item > div > span,
+:root[data-theme='dark'] .category-details small,
+:root[data-theme='dark'] .event-date-line,
+:root[data-theme='dark'] .event-card-location,
+:root[data-theme='dark'] .attendee-count,
+:root[data-theme='dark'] .spots-left,
+:root[data-theme='dark'] .results-heading > div > span,
+:root[data-theme='dark'] .sort-label,
+:root[data-theme='dark'] .detail-host,
+:root[data-theme='dark'] .detail-description p,
+:root[data-theme='dark'] .detail-info > div > span,
+:root[data-theme='dark'] .register-intro,
+:root[data-theme='dark'] .register-event-content > p,
+:root[data-theme='dark'] .registration-note,
+:root[data-theme='dark'] .privacy-note,
+:root[data-theme='dark'] .registration-summary > div span,
+:root[data-theme='dark'] .admin-metrics > div > div > span,
+:root[data-theme='dark'] .admin-table-heading span,
+:root[data-theme='dark'] .table-event small,
+:root[data-theme='dark'] .table-time,
+:root[data-theme='dark'] .attendees-cell > span,
+:root[data-theme='dark'] .site-footer,
+:root[data-theme='dark'] .profile-card span {
+  color: #96a49b;
+}
+
+:root[data-theme='dark'] .nav-link:hover,
+:root[data-theme='dark'] .top-signout:hover,
+:root[data-theme='dark'] .profile-signout:hover,
+:root[data-theme='dark'] .icon-button:hover,
+:root[data-theme='dark'] .theme-toggle:hover,
+:root[data-theme='dark'] .table-action:hover {
+  color: #d8e7dc;
+  background: #26352b;
+}
+
+:root[data-theme='dark'] .nav-link.active,
+:root[data-theme='dark'] .mobile-nav-link.active,
+:root[data-theme='dark'] .filter-chip.selected {
+  color: #dceade;
+  background: #314a3a;
+}
+
+:root[data-theme='dark'] .sidebar-help,
+:root[data-theme='dark'] .registration-strip,
+:root[data-theme='dark'] .host-cta,
+:root[data-theme='dark'] .success-banner,
+:root[data-theme='dark'] .admin-notice,
+:root[data-theme='dark'] .already-registered,
+:root[data-theme='dark'] .status-pill,
+:root[data-theme='dark'] .admin-table-heading .table-count {
+  background: #26372d;
+  border-color: #35483b;
+}
+
+:root[data-theme='dark'] .sidebar-help strong,
+:root[data-theme='dark'] .registration-strip strong,
+:root[data-theme='dark'] .host-cta strong,
+:root[data-theme='dark'] .success-banner strong,
+:root[data-theme='dark'] .admin-notice,
+:root[data-theme='dark'] .already-registered {
+  color: #dce8df;
+}
+
+:root[data-theme='dark'] .sidebar-help p,
+:root[data-theme='dark'] .registration-strip p,
+:root[data-theme='dark'] .host-cta p,
+:root[data-theme='dark'] .success-banner > div span {
+  color: #96a89c;
+}
+
+:root[data-theme='dark'] .search-field,
+:root[data-theme='dark'] .select-field select,
+:root[data-theme='dark'] .register-form input,
+:root[data-theme='dark'] .register-form select,
+:root[data-theme='dark'] .event-form input,
+:root[data-theme='dark'] .event-form select,
+:root[data-theme='dark'] .event-form textarea,
+:root[data-theme='dark'] .auth-form input,
+:root[data-theme='dark'] .button-outline,
+:root[data-theme='dark'] .theme-toggle {
+  color: #dbe5de;
+  background: #17201b;
+  border-color: #39473e;
+}
+
+:root[data-theme='dark'] .search-field input,
+:root[data-theme='dark'] .register-form input,
+:root[data-theme='dark'] .register-form select,
+:root[data-theme='dark'] .event-form input,
+:root[data-theme='dark'] .event-form select,
+:root[data-theme='dark'] .event-form textarea,
+:root[data-theme='dark'] .auth-form input {
+  color: #dde7e0;
+}
+
+:root[data-theme='dark'] .search-field input::placeholder,
+:root[data-theme='dark'] .register-form input::placeholder,
+:root[data-theme='dark'] .event-form input::placeholder,
+:root[data-theme='dark'] .event-form textarea::placeholder,
+:root[data-theme='dark'] .auth-form input::placeholder {
+  color: #738178;
+}
+
+:root[data-theme='dark'] .filter-chip,
+:root[data-theme='dark'] .term-badge,
+:root[data-theme='dark'] .empty-state {
+  color: #9caaa1;
+  border-color: #39473e;
+}
+
+:root[data-theme='dark'] .events-table th {
+  background: #202923;
+}
+
+:root[data-theme='dark'] .capacity-track,
+:root[data-theme='dark'] .mini-track {
+  background: #334038;
+}
+
+:root[data-theme='dark'] .button-light {
+  color: #dce8df;
+  background: #2a3a30;
+}
+
+:root[data-theme='dark'] .button-light:hover {
+  background: #34493c;
+}
 @media (max-width: 650px) {
   .auth-page { display: flex; flex-direction: column; }
   .auth-visual { min-height: 260px; padding: 20px 22px; background-position: center 42%; }
@@ -513,4 +723,8 @@ h1, h2, h3, p { margin-top: 0; }
   .auth-content { padding: 30px 21px 38px; }
   .auth-form-wrap { max-width: 410px; }
   .auth-form-wrap h1 { font-size: 25px; }
+}
+
+:root[data-theme='dark'] .mobile-nav {
+  background: rgba(27,35,30,.97);
 }
