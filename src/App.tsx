@@ -5,8 +5,8 @@ import { useAuth } from './auth/useAuth'
 import { AppLayout } from './components/AppLayout'
 import { EventProvider } from './context/EventContext'
 import './App.css'
-
 const HomePage = lazy(() => import('./pages/HomePage'))
+const MarketingPage = lazy(() => import('./pages/MarketingPage'))
 const EventsPage = lazy(() => import('./pages/EventsPage'))
 const EventDetailPage = lazy(() => import('./pages/EventDetailPage'))
 const RegistrationPage = lazy(() => import('./pages/RegistrationPage'))
@@ -45,6 +45,7 @@ function App() {
         <BrowserRouter>
           <Suspense fallback={<PageLoader />}>
             <Routes>
+              <Route path="marketing" element={<MarketingPage />} />
               <Route path="login" element={<LoginPage />} />
               <Route path="signup" element={<SignupPage />} />
               <Route element={<RequireAuth />}>

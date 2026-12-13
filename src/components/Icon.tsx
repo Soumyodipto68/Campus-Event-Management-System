@@ -77,12 +77,6 @@ const paths: Record<string, ReactNode> = {
     </>
   ),
   check: <path d="m5 12 4 4L19 6" />,
-  spark: (
-    <>
-      <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
-      <path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z" />
-    </>
-  ),
   menu: (
     <>
       <path d="M4 6h16M4 12h16M4 18h16" />

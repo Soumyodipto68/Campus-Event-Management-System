@@ -38,15 +38,10 @@ export default function LoginPage() {
     <main className="auth-page">
       <aside className="auth-visual">
         <Link to="/login" className="auth-brand">
-          <span className="brand-mark">
-            <Icon name="spark" size={20} />
-          </span>
-          campus<span className="brand-light">ly</span>
+          Campus Event
         </Link>
         <div className="auth-visual-copy">
-          <span className="auth-kicker">
-            <Icon name="spark" size={14} /> MORE THAN A CALENDAR
-          </span>
+          <span className="auth-kicker">MORE THAN A CALENDAR</span>
           <h2>
             Your campus
             <br />
@@ -119,7 +114,7 @@ export default function LoginPage() {
           {/* <div className="demo-credentials">
             <div>
               <span>EMAIL</span>
-              <strong>admin@campusly.edu</strong>
+              <strong>admin@campusevent.edu</strong>
             </div>
             <div>
               <span>PASSWORD</span>
@@ -127,7 +122,8 @@ export default function LoginPage() {
             </div>
           </div> */}
           <p className="auth-switch">
-            New to campusly? <Link to="/signup">Create a student account</Link>
+            New to Campus Event?{" "}
+            <Link to="/signup">Create a student account</Link>
           </p>
           <p className="auth-disclaimer">
             Demo authentication is stored in this browser only. It is not

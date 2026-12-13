@@ -9,6 +9,13 @@ const studentLinks = [
   { to: "/registrations", label: "My registrations", icon: "ticket" as const },
 ];
 
+type NavigationLink = {
+  to: string;
+  label: string;
+  icon: "home" | "calendar" | "ticket" | "grid";
+  end?: boolean;
+};
+
 function pageTitle(pathname: string) {
   if (pathname === "/") return "Overview";
   if (pathname === "/events") return "Explore events";
@@ -35,7 +42,7 @@ export function AppLayout() {
       .slice(0, 2)
       .map((part) => part[0]?.toUpperCase() ?? "")
       .join("") ?? "";
-  const navigationLinks =
+  const navigationLinks: NavigationLink[] =
     user?.role === "admin"
       ? [
           ...studentLinks,
@@ -57,12 +64,7 @@ export function AppLayout() {
     <div className="app-shell min-h-screen bg-[#f7f8f6]">
       <aside className="sidebar">
         <NavLink to="/" className="brand">
-          <span className="brand-mark">
-            <Icon name="spark" size={21} />
-          </span>
-          <span>
-            campus<span className="brand-light">ly</span>
-          </span>
+          <span>Campus Event</span>
         </NavLink>
         <div className="sidebar-section-label">MENU</div>
         <nav className="side-nav" aria-label="Student navigation">
@@ -98,9 +100,6 @@ export function AppLayout() {
         )}
         <div className="sidebar-spacer" />
         <div className="sidebar-help">
-          <div className="help-spark">
-            <Icon name="spark" size={18} />
-          </div>
           <strong>
             Make campus
             <br />
@@ -128,10 +127,7 @@ export function AppLayout() {
       <div className="main-column">
         <header className="topbar">
           <div className="mobile-brand">
-            <span className="brand-mark">
-              <Icon name="spark" size={19} />
-            </span>
-            campus<span className="brand-light">ly</span>
+            Campus Event
           </div>
           <div className="breadcrumb">
             <span>Workspace</span>
@@ -149,9 +145,6 @@ export function AppLayout() {
             >
               <Icon name={theme === "light" ? "moon" : "sun"} size={17} />
             </button>
-            <span className="term-badge">
-              <span /> Fall semester
-            </span>
             <button
               type="button"
               className="top-signout"
@@ -168,7 +161,7 @@ export function AppLayout() {
           <Outlet />
         </main>
         <footer className="site-footer">
-          <span>© 2026 Campusly</span>
+          <span>© 2026 Campus Event</span>
           <span>
             Made for campus life <span className="footer-heart">♥</span>
           </span>

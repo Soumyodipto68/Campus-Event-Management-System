@@ -41,15 +41,10 @@ export default function SignupPage() {
     <main className="auth-page">
       <aside className="auth-visual">
         <Link to="/login" className="auth-brand">
-          <span className="brand-mark">
-            <Icon name="spark" size={20} />
-          </span>
-          campus<span className="brand-light">ly</span>
+          Campus Event
         </Link>
         <div className="auth-visual-copy">
-          <span className="auth-kicker">
-            <Icon name="spark" size={14} /> FIND YOUR PEOPLE
-          </span>
+          <span className="auth-kicker">FIND YOUR PEOPLE</span>
           <h2>
             Make room
             <br />

@@ -54,7 +54,7 @@ export default function HomePage() {
       >
         <div className="hero-content">
           <div className="hero-tag">
-            <Icon name="spark" size={14} /> THIS WEEK ON CAMPUS
+            THIS WEEK ON CAMPUS
           </div>
           <h2>{featured?.title ?? "Your next campus story starts here."}</h2>
           <p>

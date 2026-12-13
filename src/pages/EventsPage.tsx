@@ -155,9 +155,6 @@ export default function EventsPage() {
         </div>
       )}
       <div className="host-cta">
-        <div className="host-cta-icon">
-          <Icon name="spark" size={19} />
-        </div>
         <div>
           <strong>Have an event to share?</strong>
           <p>Help make campus life even more vibrant.</p>

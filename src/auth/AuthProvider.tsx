@@ -4,7 +4,7 @@ import type { AuthAccount, AuthUser } from './authTypes'
 
 const ACCOUNTS_KEY = 'campusly-accounts'
 const SESSION_KEY = 'campusly-session'
-const ADMIN_EMAIL = 'admin@campusly.edu'
+const ADMIN_EMAIL = 'admin@campusevent.edu'
 const ADMIN_PASSWORD = 'CampusAdmin123!'
 
 function readAccounts(): AuthAccount[] {

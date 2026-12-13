@@ -1,4 +1,4 @@
-# Campusly
+# Campus Event
 
 A responsive campus event management app built with React, TypeScript, Tailwind CSS, React Router, and Vite.
 
@@ -23,7 +23,7 @@ The app starts with sample events. Data is saved in the current browser and can 
 
 ### Demo administrator
 
-- Email: `admin@campusly.edu`
+- Email: `admin@campusevent.edu`
 - Password: `CampusAdmin123!`
 
 Authentication is a frontend-only assignment demo: account records and sessions live in local storage, and the admin demo account is provisioned in the browser. Passwords are stored as salted PBKDF2 hashes, but client-side role checks and local storage are not secure authentication. Use a backend identity provider and server-side authorization for production.
