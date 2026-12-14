@@ -108,19 +108,6 @@ export default function LoginPage() {
               {!submitting && <Icon name="arrow" size={16} />}
             </button>
           </form>
-          {/* <div className="auth-divider">
-            <span /> DEMO ADMIN ACCESS <span />
-          </div> */}
-          {/* <div className="demo-credentials">
-            <div>
-              <span>EMAIL</span>
-              <strong>admin@campusevent.edu</strong>
-            </div>
-            <div>
-              <span>PASSWORD</span>
-              <strong>CampusAdmin123!</strong>
-            </div>
-          </div> */}
           <p className="auth-switch">
             New to Campus Event?{" "}
             <Link to="/signup">Create a student account</Link>

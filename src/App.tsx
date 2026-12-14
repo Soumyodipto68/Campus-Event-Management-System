@@ -48,9 +48,9 @@ function App() {
               <Route path="marketing" element={<MarketingPage />} />
               <Route path="login" element={<LoginPage />} />
               <Route path="signup" element={<SignupPage />} />
-              <Route element={<RequireAuth />}>
-                <Route element={<AppLayout />}>
-                  <Route index element={<HomePage />} />
+              <Route element={<AppLayout />}>
+                <Route index element={<HomePage />} />
+                <Route element={<RequireAuth />}>
                   <Route path="events" element={<EventsPage />} />
                   <Route path="events/:eventId" element={<EventDetailPage />} />
                   <Route path="register/:eventId" element={<RegistrationPage />} />

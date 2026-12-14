@@ -30,7 +30,7 @@ export default function HomePage() {
             <span className="eyebrow-dot" /> YOUR CAMPUS, YOUR CALENDAR
           </div>
           <h1>
-            Good afternoon, {user?.name.split(" ")[0]}{" "}
+            Good afternoon{user ? `, ${user.name.split(" ")[0]}` : ""}{" "}
             <span className="wave">✦</span>
           </h1>
           <p className="welcome-copy">
